@@ -1,184 +1,552 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
+:root {
+  --header-bg: #131921;
+  --accent: #ffd814;
+  --accent-border: #fcd200;
+  --text: #0f1111;
+  --muted: #565959;
+  --price: #b12704;
+  --border: #d5d9d9;
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  color: var(--text);
+  background: #eaeded;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 8px 16px;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent-border);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ヘッダー */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--header-bg);
+  color: #fff;
+  padding: 12px 24px;
+}
+
+/* ヘッダー内のボタンはリンク風に見せる */
+.site-header button {
+  color: #fff;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.site-header .logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #007185;
+  text-decoration: underline;
+}
+
+.site-header .points {
+  margin-left: auto;
   color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+/* ポイント受け取りのポップアップ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
+  align-items: center;
+  justify-content: center;
+  animation: fade-in 0.25s ease-out both;
+}
+
+.ordered-items {
+  display: block;
+  margin: 4px 0;
+  font-size: 18px;
+  color: var(--price);
+}
+
+/* カート追加後の案内。見出しの上にバナーとして差し込み、見出し以下を押し下げる */
+.added-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid #067d62;
+  border-radius: 8px;
+  animation: slide-down 0.3s ease-out both;
+}
+
+.added-check {
+  display: grid;
   place-items: center;
-  flex-grow: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #067d62;
+  color: #fff;
+  font-size: 14px;
+}
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
+.added-title {
+  font-weight: bold;
+}
+
+.added-item {
+  color: var(--muted);
+  flex: 1;
+}
+
+.added-check {
+  animation: check-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+}
+
+@keyframes check-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
   }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
-#docs {
-  border-right: 1px solid var(--border);
+.modal-backdrop.closing {
+  animation: fade-out 0.35s ease-in both;
+}
+.modal {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 40px 32px;
+  text-align: center;
+  max-width: 420px;
+  box-shadow:
+    0 0 0 4px var(--accent),
+    0 16px 48px rgba(0, 0, 0, 0.3);
+  animation:
+    pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both,
+    glow 1.6s ease-in-out 0.6s infinite alternate;
+}
 
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+.closing .modal {
+  animation: pop-out 0.35s ease-in both;
+}
+
+.modal-badge {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  translate: -50% 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: badge-spin 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+}
+
+.points-counter {
+  display: inline-block;
+  margin: 0 4px;
+  font-size: 28px;
+  color: var(--price);
+  font-variant-numeric: tabular-nums;
+}
+
+button.pulse {
+  animation:
+    rise-in 0.4s ease-out 0.45s both,
+    pulse 1.2s ease-in-out 1s infinite;
+}
+
+/* 紙吹雪。上から舞い落ちながら回転する */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti span {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0.9;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.modal h1,
+.modal p,
+.modal button {
+  animation: rise-in 0.4s ease-out both;
+}
+
+.modal p {
+  animation-delay: 0.3s;
+}
+
+.modal button {
+  animation-delay: 0.45s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
-#next-steps ul {
+/* 小さい状態から少し行き過ぎてから戻る、弾むような出現 */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow:
+      0 0 0 4px var(--accent),
+      0 16px 48px rgba(0, 0, 0, 0.3);
+  }
+  to {
+    box-shadow:
+      0 0 0 8px rgba(255, 216, 20, 0.5),
+      0 0 40px 8px rgba(255, 216, 20, 0.6),
+      0 16px 48px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes badge-spin {
+  from {
+    transform: scale(0) rotate(-180deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal,
+  .modal h1,
+  .modal p,
+  .modal button,
+  .modal-badge,
+  .confetti span,
+  .ending-screen,
+  .ending-screen button {
+    animation: none;
+  }
+}
+
+.modal h1 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+/* 商品一覧 */
+.product-grid {
   list-style: none;
   padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+/* 画面幅が足りないときは折り返さず横スクロールにして、5 商品を 1 列に保つ */
+.shop {
+  overflow-x: auto;
+}
+
+.product-card button {
+  white-space: nowrap;
+  font-size: 13px;
+  padding-inline: 8px;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.product-card h3 {
+  font-size: 16px;
+  margin: 0;
 }
 
-.ticks {
-  position: relative;
+.product-image {
   width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #f7f8f8;
+  border-radius: 4px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.price {
+  color: var(--price);
+  font-size: 20px;
+  margin: 0;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  flex: 1;
+}
+
+/* カート */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.cart-list li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-list li:last-child {
+  border-bottom: none;
+}
+
+.cart-list li span:first-child {
+  flex: 1;
+}
+
+.clear-cart {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  gap: 4px 24px;
+  margin: 0 0 16px;
+}
+
+.summary dd {
+  margin: 0;
+  text-align: right;
+}
+
+.summary dd.shortage,
+.checkout-error {
+  color: var(--price);
+}
+
+.checkout-error {
+  margin: 0 0 12px;
+  font-weight: bold;
+}
+
+/* 結末。注文完了のポップアップを閉じた後、画面全体を暗転して端末風に文章を打ち出す */
+.ending-screen {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  margin: 0;
+  padding: 64px 48px;
+  background: #000;
+  color: #d0d0d0;
+  font-family: 'SF Mono', Menlo, Consolas, 'Noto Sans Mono CJK JP', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: fade-in 1s ease-out both;
+}
+
+.typewriter p {
+  font-size: 18px;
+  line-height: 1.9;
+  margin: 0;
+  min-height: 1.9em;
+  white-space: pre-wrap;
+}
+
+/* 最後の行は「ENDING n  タイトル」。本文と区別するため緑にする */
+.typewriter p.last {
+  color: #6f6;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #d0d0d0;
+  margin-left: 2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.ending-screen button {
+  margin-top: 48px;
+  background: none;
+  color: #888;
+  border-color: #444;
+  font-family: inherit;
+  animation: fade-in 1s ease-out both;
+}
+
+.ending-screen button:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* スマホ幅。ヘッダーと余白を詰め、ポップアップは画面幅に合わせる。商品一覧は 5 列のまま横スクロールで見せる */
+@media (max-width: 600px) {
+  .site-header {
+    gap: 12px;
+    padding: 10px 12px;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .site-header .logo {
+    font-size: 18px;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  main {
+    padding: 16px 12px;
+  }
+
+  .modal-backdrop {
+    padding: 16px;
+  }
+
+  .modal {
+    width: 100%;
+    padding: 36px 20px 24px;
+  }
+
+  .added-banner {
+    flex-wrap: wrap;
+  }
+
+  .ending-screen {
+    padding: 48px 20px;
+  }
+
+  .typewriter p {
+    font-size: 16px;
   }
 }
