@@ -3,8 +3,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages では https://<user>.github.io/kaimono-game/ 配下で配信されるため、
+  // GitHub Pages では https://<user>.github.io/game-sample/ 配下で配信されるため、
   // アセットのパスをリポジトリ名のサブパスに合わせる
-  base: '/kaimono-game/',
+  base: '/game-sample/',
   plugins: [react()],
 })
