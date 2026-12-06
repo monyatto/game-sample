@@ -2,7 +2,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react'
 import { INITIAL_POINTS, type ProductId } from '../data/products'
 
 // URL を使わず、表示中の画面を state で切り替える
-// menu はサンプルを選ぶ入口の画面で、買い物ゲームの外側にある。survey はアンケートゲームの画面
+// menu はサンプルを選ぶ入口の画面で、買い物ゲームの外側にある。survey は性格診断ゲームの画面
 type Screen = 'menu' | 'shop' | 'cart' | 'result' | 'survey'
 
 interface GameState {

@@ -415,7 +415,7 @@ button.pulse {
   font-weight: bold;
 }
 
-/* アンケートゲーム */
+/* 性格診断ゲーム */
 .survey {
   display: flex;
   flex-direction: column;

@@ -12,7 +12,7 @@ import './App.css'
 function Screen() {
   const { screen, pointsReceived } = useGame()
 
-  // メニューとアンケートゲームでは、買い物ゲームのヘッダーとポイント受け取りのポップアップを出さない
+  // メニューと性格診断ゲームでは、買い物ゲームのヘッダーとポイント受け取りのポップアップを出さない
   if (screen === 'menu') return <MenuPage />
   if (screen === 'survey') return <SurveyPage />
   if (screen === 'result') return <ResultPage />
