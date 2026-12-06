@@ -415,6 +415,26 @@ button.pulse {
   font-weight: bold;
 }
 
+/* アンケートゲーム */
+.survey {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.survey canvas {
+  width: 100%;
+  max-width: 460px;
+  cursor: pointer;
+}
+
+.twist-level {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 /* 商品一覧 */
 .product-grid {
   list-style: none;

@@ -15,6 +15,14 @@ export function MenuPage() {
             <span className="menu-item-title">買い物ゲーム</span>
           </button>
         </li>
+        <li>
+          <button type="button" className="menu-item" onClick={() => goTo('survey')}>
+            <span className="menu-item-icon" aria-hidden="true">
+              📋
+            </span>
+            <span className="menu-item-title">アンケートゲーム</span>
+          </button>
+        </li>
       </ul>
     </main>
   )
