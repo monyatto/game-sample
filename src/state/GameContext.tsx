@@ -2,7 +2,8 @@ import { createContext, useContext, useState, type ReactNode } from 'react'
 import { INITIAL_POINTS, type ProductId } from '../data/products'
 
 // URL を使わず、表示中の画面を state で切り替える
-type Screen = 'shop' | 'cart' | 'result'
+// menu はサンプルを選ぶ入口の画面で、買い物ゲームの外側にある
+type Screen = 'menu' | 'shop' | 'cart' | 'result'
 
 interface GameState {
   screen: Screen
@@ -22,7 +23,7 @@ interface GameState {
 const GameContext = createContext<GameState | null>(null)
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [screen, setScreen] = useState<Screen>('shop')
+  const [screen, setScreen] = useState<Screen>('menu')
   const [points, setPoints] = useState(0)
   const [cart, setCart] = useState<ProductId[]>([])
   const [purchased, setPurchased] = useState<ProductId[]>([])
