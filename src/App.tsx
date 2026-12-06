@@ -1,4 +1,5 @@
 import { Header } from './components/Header'
+import { PasswordGate } from './components/PasswordGate'
 import { WelcomeModal } from './components/WelcomeModal'
 import { CartPage } from './pages/CartPage'
 import { MenuPage } from './pages/MenuPage'
@@ -25,9 +26,11 @@ function Screen() {
 
 function App() {
   return (
-    <GameProvider>
-      <Screen />
-    </GameProvider>
+    <PasswordGate>
+      <GameProvider>
+        <Screen />
+      </GameProvider>
+    </PasswordGate>
   )
 }
 

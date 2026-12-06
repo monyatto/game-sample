@@ -344,6 +344,37 @@ button.pulse {
   margin: 0 0 12px;
 }
 
+/* パスワード入力 */
+.password-gate form {
+  max-width: 360px;
+  margin: 64px auto 0;
+  padding: 32px 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.password-gate h1 {
+  font-size: 18px;
+  margin: 0;
+  text-align: center;
+}
+
+.password-gate input {
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.password-error {
+  margin: 0;
+  color: var(--price);
+}
+
 /* ゲーム選択 */
 .menu h1 {
   font-size: 24px;
